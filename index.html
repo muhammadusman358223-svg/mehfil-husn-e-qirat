@@ -184,7 +184,11 @@ for(let i=1;i<10;i++){const e=$('p'+i);
 e.insertAdjacentHTML('afterbegin',`<div class="top"><a data-p="0">محفل حسن قرأۃ</a><details><summary>فہرست</summary><nav>${T.map((t,j)=>`<a data-p="${j}"${j===i?' aria-current="page"':''}>${t}</a>`).join('')}</nav></details></div>`);
 e.insertAdjacentHTML('beforeend',`<div class="bot">${i<9?`<a class="b" data-p="${i+1}">اگلا صفحہ: ${T[i+1]}</a>`:'<a class="b" data-p="0">سرورق پر جائیں</a>'}<a class="b o" data-p="${i-1}">پیچھے</a></div>`)}
 const show=()=>{const i=Math.max(0,P.indexOf(location.hash.slice(1)));document.querySelectorAll('.pg').forEach((e,j)=>e.classList.toggle('on',j===i));document.querySelectorAll('details').forEach(e=>e.open=false);document.querySelectorAll('[data-p]').forEach(e=>e.href=url(e.dataset.p));if(i)$('door')?.remove();scrollTo({top:0,behavior:'instant'})};
-addEventListener('hashchange',show);
+const hit=()=>{const i=Math.max(0,P.indexOf(location.hash.slice(1)));window.goatcounter?.count?.({path:'/'+P[i],title:T[i]})};
+addEventListener('hashchange',()=>{show();hit()});
+document.querySelector('.wa').addEventListener('click',()=>window.goatcounter?.count?.({path:'whatsapp-button',title:'واٹس ایپ بٹن',event:true}));
+window.goatcounter={no_onload:true};
+const gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://mehfil-qirat.goatcounter.com/count';gc.onload=hit;document.body.append(gc);
 show();
 $('open').onclick=()=>{$('door').classList.add('go');setTimeout(()=>$('door')?.remove(),1850)};
 $('ics').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270102/20270103&text='+encodeURIComponent('محفل حسن قرأۃ (بعد نماز مغرب)')+'&location='+encodeURIComponent('مرکز القدس، 13-B1 ٹاؤن شپ لاہور');
